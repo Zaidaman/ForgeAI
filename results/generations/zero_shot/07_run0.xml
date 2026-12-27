@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>Processa Ordini</name>
+    <description>Legge ordini da SQLServer ForgeAI, filtra processato=0, separa per stato_pagamento, esporta PAGATO in XLSX e aggiorna, logga SOSPESO.</description>
+    <created_user>ForgeAI</created_user>
+    <created_date>2026-12-27</created_date>
+  </info>
+  <transformations>
+    <transform>
+      <name>Leggi Ordini</name>
+      <type>TableInput</type>
+      <connection>ForgeAI</connection>
+      <sql>SELECT * FROM ordini WHERE processato = 0</sql>
+      <GUI>
+        <xloc>100</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>Filtra Stato Pagamento</name>
+      <type>FilterRows</type>
+      <condition>stato_pagamento = 'PAGATO' OR stato_pagamento = 'SOSPESO'</condition>
+      <GUI>
+        <xloc>300</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>Dividi per Stato</name>
+      <type>SwitchCase</type>
+      <field>stato_pagamento</field>
+      <cases>
+        <case>PA</case>
+        <case>SO</case>
+      </cases>
+      <GUI>
+        <xloc>500</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>Esporta XLSX</name>
+      <type>ExcelWriter</type>
+      <filename>/tmp/ordini_pagati_${Internal.Entry.Current.Date}.xlsx</filename>
+      <sheetname>Pagati</sheetname>
+      <GUI>
+        <xloc>700</xloc>
+        <yloc>80</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>Aggiorna Processato</name>
+      <type>TableOutput</type>
+      <connection>ForgeAI</connection>
+      <target_table>ordini</target_table>
+      <update_fields>
+        <field>
+          <name>processato</name>
+          <value>1</value>
+        </field>
+      </update_fields>
+      <key_fields>
+        <field>id_ordine</field>
+      </key_fields>
+      <GUI>
+        <xloc>900</xloc>
+        <yloc>80</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>Log Sospeso</name>
+      <type>Log</type>
+      <loglevel>Basic</loglevel>
+      <message>Ordine in stato SOSPESO: ${id_ordine}</message>
+      <GUI>
+        <xloc>700</xloc>
+        <yloc>140</yloc>
+      </GUI>
+    </transform>
+  </transformations>
+  <order>
+    <hop>
+      <from>Leggi Ordini</from>
+      <to>Filtra Stato Pagamento</to>
+    </hop>
+    <hop>
+      <from>Filtra Stato Pagamento</from>
+      <to>Dividi per Stato</to>
+    </hop>
+    <hop>
+      <from>Dividi per Stato</from>
+      <to>Esporta XLSX</to>
+      <condition>stato_pagamento = 'PAGATO'</condition>
+    </hop>
+    <hop>
+      <from>Dividi per Stato</from>
+      <to>Aggiorna Processato</to>
+      <condition>stato_pagamento = 'PAGATO'</condition>
+    </hop>
+    <hop>
+      <from>Dividi per Stato</from>
+      <to>Log Sospeso</to>
+      <condition>stato_pagamento = 'SOSPESO'</condition>
+    </hop>
+  </order>
+</pipeline>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+ <info>
+  <name>trans_type</name>
+  <pipeline_type>Normal</pipeline_type>
+  <capture_transform_performance>N</capture_transform_performance>
+ </info>
+ <order>
+  <hop>
+   <from>INP trans_raw</from>
+   <to>CONV Importo</to>
+   <enabled>Y</enabled>
+  </hop>
+  <hop>
+   <from>CONV Importo</from>
+   <to>CONV Data</to>
+   <enabled>Y</enabled>
+  </hop>
+  <hop>
+   <from>CONV Data</from>
+   <to>OUT trans_type</to>
+   <enabled>Y</enabled>
+  </hop>
+ </order>
+ <transform>
+  <name>INP trans_raw</name>
+  <type>TableInput</type>
+  <connection>ForgeAI@localhost</connection>
+  <sql>SELECT id_transazione, importo, data_transazione FROM ForgeAI.dbo.trans_raw</sql>
+  <GUI>
+   <xloc>100</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+ <transform>
+  <name>CONV Importo</name>
+  <type>StringToNumber</type>
+  <field_name>importo</field_name>
+  <target_field_name>importo</target_field_name>
+  <format>#,##0.00</format>
+  <decimal>,</decimal>
+  <group>.</group>
+  <length>-1</length>
+  <precision>-1</precision>
+  <GUI>
+   <xloc>300</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+ <transform>
+  <name>CONV Data</name>
+  <type>StringToDate</type>
+  <field_name>data_transazione</field_name>
+  <target_field_name>data_transazione</target_field_name>
+  <format>dd/MM/yyyy</format>
+  <length>-1</length>
+  <GUI>
+   <xloc>500</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+ <transform>
+  <name>OUT trans_type</name>
+  <type>TableOutput</type>
+  <connection>ForgeAI@localhost</connection>
+  <schema>dbo</schema>
+  <table>trans_type</table>
+  <specify_fields>Y</specify_fields>
+  <fields>
+   <field>
+    <column_name>id_transazione</column_name>
+    <stream_name>id_transazione</stream_name>
+   </field>
+   <field>
+    <column_name>importo</column_name>
+    <stream_name>importo</stream_name>
+   </field>
+   <field>
+    <column_name>data_transazione</column_name>
+    <stream_name>data_transazione</stream_name>
+   </field>
+  </fields>
+  <GUI>
+   <xloc>700</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+</pipeline>

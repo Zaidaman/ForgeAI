@@ -27,11 +27,11 @@
     </hop>
     <hop>
       <from>SORT</from>
-      <to>MAX id</to>
+      <to>UNQ email</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>MAX id</from>
+      <from>UNQ email</from>
       <to>OUT contatti_dedup</to>
       <enabled>Y</enabled>
     </hop>
@@ -66,8 +66,8 @@
     </GUI>
   </transform>
   <transform>
-    <name>MAX id</name>
-    <type>GroupBy</type>
+    <name>UNQ email</name>
+    <type>Unique</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -76,35 +76,16 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <add_linenr>N</add_linenr>
-    <all_rows>N</all_rows>
-    <directory>${java.io.tmpdir}</directory>
+    <count_field/>
+    <count_rows>N</count_rows>
+    <error_description/>
     <fields>
       <field>
-        <aggregate>id</aggregate>
-        <subject>id</subject>
-        <type>MAX</type>
-        <valuefield/>
-      </field>
-    </fields>
-    <give_back_row>N</give_back_row>
-    <group>
-      <field>
+        <case_insensitive>Y</case_insensitive>
         <name>email</name>
       </field>
-      <field>
-        <name>nome</name>
-      </field>
-      <field>
-        <name>cognome</name>
-      </field>
-      <field>
-        <name>cellulare</name>
-      </field>
-    </group>
-    <ignore_aggregate>N</ignore_aggregate>
-    <linenr_fieldname/>
-    <prefix>grp</prefix>
+    </fields>
+    <reject_duplicate_row>N</reject_duplicate_row>
     <attributes/>
     <GUI>
       <xloc>336</xloc>
@@ -134,27 +115,11 @@
         <presorted>N</presorted>
       </field>
       <field>
-        <ascending>Y</ascending>
+        <ascending>N</ascending>
         <case_sensitive>N</case_sensitive>
         <collator_enabled>N</collator_enabled>
         <collator_strength>0</collator_strength>
-        <name>nome</name>
-        <presorted>N</presorted>
-      </field>
-      <field>
-        <ascending>Y</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <name>cognome</name>
-        <presorted>N</presorted>
-      </field>
-      <field>
-        <ascending>Y</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <name>cellulare</name>
+        <name>id</name>
         <presorted>N</presorted>
       </field>
     </fields>

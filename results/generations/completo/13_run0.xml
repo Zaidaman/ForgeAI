@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+ <name>output</name>
+ <name_sync_with_filename>Y</name_sync_with_filename>
+ <actions>
+  <action>
+   <name>Start</name>
+   <type>SPECIAL</type>
+   <parallel>N</parallel>
+   <xloc>50</xloc>
+   <yloc>50</yloc>
+  </action>
+  <action>
+   <name>Esegui extract</name>
+   <type>PIPELINE</type>
+   <filename>${PROJECT_HOME}/extract.hpl</filename>
+   <run_configuration>RunnerLocal</run_configuration>
+   <wait_until_finished>Y</wait_until_finished>
+   <loglevel>Basic</loglevel>
+   <parallel>N</parallel>
+   <xloc>200</xloc>
+   <yloc>50</yloc>
+  </action>
+  <action>
+   <name>Esegui transform</name>
+   <type>PIPELINE</type>
+   <filename>${PROJECT_HOME}/transform.hpl</filename>
+   <run_configuration>RunnerLocal</run_configuration>
+   <wait_until_finished>Y</wait_until_finished>
+   <loglevel>Basic</loglevel>
+   <parallel>N</parallel>
+   <xloc>350</xloc>
+   <yloc>50</yloc>
+  </action>
+  <action>
+   <name>Esegui load</name>
+   <type>PIPELINE</type>
+   <filename>${PROJECT_HOME}/load.hpl</filename>
+   <run_configuration>RunnerLocal</run_configuration>
+   <wait_until_finished>Y</wait_until_finished>
+   <loglevel>Basic</loglevel>
+   <parallel>N</parallel>
+   <xloc>500</xloc>
+   <yloc>50</yloc>
+  </action>
+  <action>
+   <name>Log fallimento</name>
+   <type>WRITE_TO_LOG</type>
+   <loglevel>Basic</loglevel>
+   <logmessage>${FAILED_PIPELINE_NAME} non è riuscita</logmessage>
+   <parallel>N</parallel>
+   <xloc>350</xloc>
+   <yloc>150</yloc>
+  </action>
+  <action>
+   <name>Success</name>
+   <type>SUCCESS</type>
+   <parallel>N</parallel>
+   <xloc>650</xloc>
+   <yloc>50</yloc>
+  </action>
+ </actions>
+ <hops>
+  <hop>
+   <from>Start</from>
+   <to>Esegui extract</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>Y</unconditional>
+  </hop>
+  <hop>
+   <from>Esegui extract</from>
+   <to>Esegui transform</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>N</unconditional>
+  </hop>
+  <hop>
+   <from>Esegui extract</from>
+   <to>Log fallimento</to>
+   <enabled>Y</enabled>
+   <evaluation>N</evaluation>
+   <unconditional>N</unconditional>
+  </hop>
+  <hop>
+   <from>Esegui transform</from>
+   <to>Esegui load</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>N</unconditional>
+  </hop>
+  <hop>
+   <from>Esegui transform</from>
+   <to>Log fallimento</to>
+   <enabled>Y</enabled>
+   <evaluation>N</evaluation>
+   <unconditional>N</unconditional>
+  </hop>
+  <hop>
+   <from>Esegui load</from>
+   <to>Success</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>N</unconditional>
+  </hop>
+  <hop>
+   <from>Esegui load</from>
+   <to>Log fallimento</to>
+   <enabled>Y</enabled>
+   <evaluation>N</evaluation>
+   <unconditional>N</unconditional>
+  </hop>
+  <hop>
+   <from>Log fallimento</from>
+   <to>Success</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>N</unconditional>
+  </hop>
+ </hops>
+</workflow>

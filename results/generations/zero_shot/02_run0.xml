@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>CaricaProdottiCSV</name>
+    <description>Legge il file prodotti.csv e inserisce i dati nella tabella prodotti del database SQLServer ForgeAI</description>
+    <created_user>ForgeAI</created_user>
+    <created_date>2026-12-27</created_date>
+  </info>
+  <connection>ForgeAI</connection>
+  <transformations>
+    <transform>
+      <name>Leggi CSV Prodotti</name>
+      <type>CsvInput</type>
+      <filename>prodotti.csv</filename>
+      <delimiter>,</delimiter>
+      <enclosure>"</enclosure>
+      <header>true</header>
+      <fields>
+        <field>
+          <name>codice</name>
+          <type>String</type>
+        </field>
+        <field>
+          <name>descrizione</name>
+          <type>String</type>
+        </field>
+        <field>
+          <name>prezzo</name>
+          <type>Number</type>
+        </field>
+        <field>
+          <name>quantita</name>
+          <type>Integer</type>
+        </field>
+      </fields>
+      <GUI>
+        <xloc>100</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>Inserisci DB Prodotti</name>
+      <type>TableOutput</type>
+      <connection>ForgeAI</connection>
+      <schema>dbo</schema>
+      <table>prodotti</table>
+      <commit>1000</commit>
+      <truncate>false</truncate>
+      <GUI>
+        <xloc>400</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+  </transformations>
+  <order>
+    <hop>
+      <from>Leggi CSV Prodotti</from>
+      <to>Inserisci DB Prodotti</to>
+    </hop>
+  </order>
+</pipeline>

@@ -1,0 +1,40 @@
+{
+  "output_dir": "results",
+  "n_runs": 1,
+  "sleep_between_calls_s": 2,
+  "max_retries": 5,
+  "max_wait_s": 120,
+  "case_ids": null,
+  "experiments": [
+    {
+      "name": "completo",
+      "description": "ForgeAI: RAG + esempi few-shot scelti per similarita'",
+      "enabled": true,
+      "model": "openai/gpt-oss-120b",
+      "few_shot_k": 2,
+      "top_k_rag": 2,
+      "fewshot_strategy": "similarity",
+      "temperature": 0.0
+    },
+    {
+      "name": "zero_shot",
+      "description": "Baseline: stesso modello, solo system prompt (niente RAG ne' esempi)",
+      "enabled": true,
+      "model": "openai/gpt-oss-120b",
+      "few_shot_k": 0,
+      "top_k_rag": 0,
+      "fewshot_strategy": "similarity",
+      "temperature": 0.0
+    },
+    {
+      "name": "modello_piccolo",
+      "description": "Facoltativo: configurazione completa con un modello piu' piccolo (20B)",
+      "enabled": false,
+      "model": "openai/gpt-oss-20b",
+      "few_shot_k": 2,
+      "top_k_rag": 2,
+      "fewshot_strategy": "similarity",
+      "temperature": 0.0
+    }
+  ]
+}

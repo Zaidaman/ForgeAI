@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+    <name>ElaboraJobQueue</name>
+    <description>Legge i record da elaborare e avvia la pipeline process_item.hpl per ciascuno.</description>
+    <connection>SQLServer ForgeAI</connection>
+    <actions>
+        <action>
+            <name>LeggiJobQueue</name>
+            <type>TableInput</type>
+            <sql>SELECT id_item FROM job_queue WHERE stato = 'DA_ELABORARE'</sql>
+            <connection>SQLServer ForgeAI</connection>
+            <GUI>
+                <xloc>100</xloc>
+                <yloc>100</yloc>
+            </GUI>
+        </action>
+        <action>
+            <name>EseguiPipelineItem</name>
+            <type>Pipeline</type>
+            <pipelineFile>process_item.hpl</pipelineFile>
+            <parameters>
+                <parameter>
+                    <name>id_item</name>
+                    <field>id_item</field>
+                </parameter>
+            </parameters>
+            <GUI>
+                <xloc>300</xloc>
+                <yloc>100</yloc>
+            </GUI>
+        </action>
+        <action>
+            <name>AggiornaStato</name>
+            <type>TableOutput</type>
+            <sql>UPDATE job_queue SET stato = 'ELABORATO' WHERE id_item = ?</sql>
+            <connection>SQLServer ForgeAI</connection>
+            <fields>
+                <field>
+                    <name>id_item</name>
+                    <sourceField>id_item</sourceField>
+                </field>
+            </fields>
+            <GUI>
+                <xloc>500</xloc>
+                <yloc>100</yloc>
+            </GUI>
+        </action>
+    </actions>
+    <hops>
+        <hop>
+            <from>LeggiJobQueue</from>
+            <to>EseguiPipelineItem</to>
+        </hop>
+        <hop>
+            <from>EseguiPipelineItem</from>
+            <to>AggiornaStato</to>
+        </hop>
+    </hops>
+</workflow>

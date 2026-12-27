@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+  <name>Workflow Daily Load</name>
+  <description>Esegue la pipeline daily_load.hpl e invia email di risultato</description>
+  <actions>
+    <action>
+      <type>Start</type>
+      <name>Inizio</name>
+      <GUI>
+        <xloc>100</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </action>
+    <action>
+      <type>Pipeline</type>
+      <name>Esegui Pipeline Daily Load</name>
+      <pipelineFile>daily_load.hpl</pipelineFile>
+      <resultRowsField>rowCount</resultRowsField>
+      <resultErrorField>errorMessage</resultErrorField>
+      <GUI>
+        <xloc>300</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </action>
+    <action>
+      <type>Email</type>
+      <name>Invia Email Successo</name>
+      <connection>smtp_server</connection>
+      <destination>team@azienda.it</destination>
+      <subject>Load giornaliero completato</subject>
+      <body>Numero di righe elaborate: ${rowCount}</body>
+      <GUI>
+        <xloc>500</xloc>
+        <yloc>50</yloc>
+      </GUI>
+    </action>
+    <action>
+      <type>Email</type>
+      <name>Invia Email Errore</name>
+      <connection>smtp_server</connection>
+      <destination>team@azienda.it</destination>
+      <subject>ERRORE Load giornaliero</subject>
+      <body>Dettaglio errore: ${errorMessage}</body>
+      <GUI>
+        <xloc>500</xloc>
+        <yloc>150</yloc>
+      </GUI>
+    </action>
+    <action>
+      <type>Success</type>
+      <name>Fine Successo</name>
+      <GUI>
+        <xloc>700</xloc>
+        <yloc>50</yloc>
+      </GUI>
+    </action>
+    <action>
+      <type>Failure</type>
+      <name>Fine Errore</name>
+      <GUI>
+        <xloc>700</xloc>
+        <yloc>150</yloc>
+      </GUI>
+    </action>
+  </actions>
+  <hops>
+    <hop>
+      <from>Inizio</from>
+      <to>Esegui Pipeline Daily Load</to>
+    </hop>
+    <hop>
+      <from>Esegui Pipeline Daily Load</from>
+      <to>Invia Email Successo</to>
+      <condition>success</condition>
+    </hop>
+    <hop>
+      <from>Esegui Pipeline Daily Load</from>
+      <to>Invia Email Errore</to>
+      <condition>failure</condition>
+    </hop>
+    <hop>
+      <from>Invia Email Successo</from>
+      <to>Fine Successo</to>
+    </hop>
+    <hop>
+      <from>Invia Email Errore</from>
+      <to>Fine Errore</to>
+    </hop>
+  </hops>
+</workflow>

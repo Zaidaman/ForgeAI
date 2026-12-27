@@ -83,7 +83,8 @@
 
 SELECT [nome] as nome_cliente
 	,  [matricola] as matricola_cliente
-  FROM [ForgeAI].[dbo].[clienti]</sql>
+  FROM [ForgeAI].[dbo].[clienti]
+ WHERE [id_cliente] = @id</sql>
     <attributes/>
     <GUI>
       <xloc>288</xloc>

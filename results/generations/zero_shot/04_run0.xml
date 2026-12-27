@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>Leggi_Ordini_Slim</name>
+    <description>Legge la tabella ordini, mantiene solo id_ordine, data_ordine e totale, scrive in ordini_slim.</description>
+    <created_user>ForgeAI</created_user>
+    <created_date>2026-12-27</created_date>
+  </info>
+  <transformations>
+    <transform>
+      <name>Input_Ordini</name>
+      <type>TableInput</type>
+      <connection>ForgeAI</connection>
+      <sql>SELECT id_ordine, data_ordine, totale FROM ordini</sql>
+      <GUI>
+        <xloc>100</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>Output_Ordini_Slim</name>
+      <type>TableOutput</type>
+      <connection>ForgeAI</connection>
+      <target_table>ordini_slim</target_table>
+      <commit>1000</commit>
+      <GUI>
+        <xloc>400</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+  </transformations>
+  <order>
+    <hop>
+      <from>Input_Ordini</from>
+      <to>Output_Ordini_Slim</to>
+    </hop>
+  </order>
+</pipeline>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+  <name>ControlloCartellaTmp</name>
+  <description>Workflow che verifica se la cartella C:/tmp è vuota, esegue la pipeline import_ordini.hpl e sposta i file processati.</description>
+  <actions>
+    <action>
+      <name>ControllaCartellaVuota</name>
+      <type>FolderIsEmpty</type>
+      <folder>C:/tmp</folder>
+      <GUI>
+        <xloc>100</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </action>
+    <action>
+      <name>EseguiPipelineImportOrdini</name>
+      <type>Pipeline</type>
+      <filename>import_ordini.hpl</filename>
+      <GUI>
+        <xloc>300</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </action>
+    <action>
+      <name>SpostaFileProcessati</name>
+      <type>MoveFile</type>
+      <source_folder>C:/tmp</source_folder>
+      <destination_folder>C:/tmp/processati</destination_folder>
+      <GUI>
+        <xloc>500</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </action>
+    <action>
+      <name>LogNessunFile</name>
+      <type>Log</type>
+      <message>Nessun file da processare</message>
+      <GUI>
+        <xloc>300</xloc>
+        <yloc>300</yloc>
+      </GUI>
+    </action>
+  </actions>
+  <hops>
+    <hop>
+      <from>ControllaCartellaVuota</from>
+      <to>EseguiPipelineImportOrdini</to>
+      <evaluation>NOT_EMPTY</evaluation>
+    </hop>
+    <hop>
+      <from>EseguiPipelineImportOrdini</from>
+      <to>SpostaFileProcessati</to>
+    </hop>
+    <hop>
+      <from>ControllaCartellaVuota</from>
+      <to>LogNessunFile</to>
+      <evaluation>EMPTY</evaluation>
+    </hop>
+  </hops>
+</workflow>

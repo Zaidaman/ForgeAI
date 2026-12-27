@@ -1,0 +1,7 @@
+{
+  "id": "16",
+  "difficulty": "hard",
+  "type": "pipeline",
+  "tags": ["table-input", "merge-join", "multi-source", "sqlserver"],
+  "description": "Join tra fatture e contratti con filtro sui contratti attivi."
+}

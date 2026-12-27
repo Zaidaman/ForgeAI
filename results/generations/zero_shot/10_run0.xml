@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>ConvertiTransazioni</name>
+    <description>Legge trans_raw da SQLServer, converte importo e data, scrive in trans_type</description>
+    <created_user>ForgeAI</created_user>
+    <created_date>2026-12-27T00:00:00</created_date>
+  </info>
+  <connection>SQLServer ForgeAI</connection>
+  <transformations>
+    <transform>
+      <name>LeggiTransRaw</name>
+      <type>TableInput</type>
+      <description>Legge la tabella trans_raw</description>
+      <sql>SELECT * FROM trans_raw</sql>
+      <GUI>
+        <xloc>100</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>ConvertiImporto</name>
+      <type>StringToNumber</type>
+      <description>Converte importo da stringa 1.234,56 a numero decimale</description>
+      <field>
+        <name>importo</name>
+        <format>#.##0,00</format>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <target_field>importo_num</target_field>
+      </field>
+      <GUI>
+        <xloc>300</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>ConvertiData</name>
+      <type>StringToDate</type>
+      <description>Converte data_transazione da dd/MM/yyyy a Date</description>
+      <field>
+        <name>data_transazione</name>
+        <format>dd/MM/yyyy</format>
+        <target_field>data_transazione_date</target_field>
+      </field>
+      <GUI>
+        <xloc>300</xloc>
+        <yloc>200</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>ScriviTransType</name>
+      <type>TableOutput</type>
+      <description>Scrive i dati convertiti nella tabella trans_type</description>
+      <target_table>trans_type</target_table>
+      <fields>
+        <field>
+          <name>importo_num</name>
+          <target_name>importo</target_name>
+        </field>
+        <field>
+          <name>data_transazione_date</name>
+          <target_name>data_transazione</target_name>
+        </field>
+        <field>
+          <name>altre_colonne</name>
+          <target_name>altre_colonne</target_name>
+        </field>
+      </fields>
+      <GUI>
+        <xloc>500</xloc>
+        <yloc>150</yloc>
+      </GUI>
+    </transform>
+  </transformations>
+  <order>
+    <hop>
+      <from>LeggiTransRaw</from>
+      <to>ConvertiImporto</to>
+    </hop>
+    <hop>
+      <from>LeggiTransRaw</from>
+      <to>ConvertiData</to>
+    </hop>
+    <hop>
+      <from>ConvertiImporto</from>
+      <to>ScriviTransType</to>
+    </hop>
+    <hop>
+      <from>ConvertiData</from>
+      <to>ScriviTransType</to>
+    </hop>
+  </order>
+</pipeline>

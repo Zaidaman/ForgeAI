@@ -2,6 +2,6 @@
   "id": "09",
   "difficulty": "medium",
   "type": "pipeline",
-  "tags": ["table-input", "sort-rows", "unique-rows", "deduplication", "postgresql"],
+  "tags": ["table-input", "sort-rows", "unique-rows", "deduplication", "sqlserver"],
   "description": "Deduplicazione record su chiave email con logica di priorita."
 }

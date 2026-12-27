@@ -1,25 +1,33 @@
-# Variabili d'ambiente — NON caricare su Git
+# Variabili d'ambiente (chiave Groq): NON caricare su Git
 .env
 .env.*
+!.env.example
 
-# ChromaDB — vector store locale (si rigenera)
+# Ambiente virtuale Python (si ricrea con: pip install -r requirements.txt)
+venv/
+.venv/
+
+# ChromaDB: vector store locale, il notebook lo rigenera a ogni esecuzione
 data/chroma_db/
 
-# Output generati dal modello
+# Output della demo (la valutazione invece sta in results/ e va versionata)
 data/generated/
+
+# Connessione Apache Hop locale (contiene credenziali)
+data/Connection/
 
 # Jupyter
 .ipynb_checkpoints/
-*/.ipynb_checkpoints/
 
 # Python
 __pycache__/
 *.pyc
-*.pyo
-*.egg-info/
-dist/
-build/
 
-# OS
-.DS_Store
+# Editor
+.vscode/
+.idea/
+
+# Sistema operativo
 Thumbs.db
+desktop.ini
+.DS_Store

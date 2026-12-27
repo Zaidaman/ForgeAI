@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+ <info>
+  <name>output</name>
+  <name_sync_with_filename>Y</name_sync_with_filename>
+  <pipeline_type>Normal</pipeline_type>
+  <capture_transform_performance>N</capture_transform_performance>
+  <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+  <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+ </info>
+ <order>
+  <hop>
+   <from>INP contatti</from>
+   <to>ORDINA per id</to>
+   <enabled>Y</enabled>
+  </hop>
+  <hop>
+   <from>ORDINA per id</from>
+   <to>UNICO email</to>
+   <enabled>Y</enabled>
+  </hop>
+  <hop>
+   <from>UNICO email</from>
+   <to>OUT contatti_dedup</to>
+   <enabled>Y</enabled>
+  </hop>
+ </order>
+ <transform>
+  <name>INP contatti</name>
+  <type>TableInput</type>
+  <distribute>Y</distribute>
+  <copies>1</copies>
+  <connection>ForgeAI@localhost</connection>
+  <execute_each_row>N</execute_each_row>
+  <limit>0</limit>
+  <sql>SELECT [id]
+      ,[nome]
+      ,[cognome]
+      ,[email]
+  FROM [ForgeAI].[dbo].[contatti]</sql>
+  <variables_active>N</variables_active>
+  <GUI>
+   <xloc>120</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+ <transform>
+  <name>ORDINA per id</name>
+  <type>SortRows</type>
+  <distribute>Y</distribute>
+  <copies>1</copies>
+  <sort_direction>DESC</sort_direction>
+  <field>
+   <name>id</name>
+   <ascending>N</ascending>
+  </field>
+  <GUI>
+   <xloc>320</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+ <transform>
+  <name>UNICO email</name>
+  <type>UniqueRows</type>
+  <distribute>Y</distribute>
+  <copies>1</copies>
+  <compare_fields>
+   <field>email</field>
+  </compare_fields>
+  <error_handling>ignore</error_handling>
+  <GUI>
+   <xloc>520</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+ <transform>
+  <name>OUT contatti_dedup</name>
+  <type>TableOutput</type>
+  <distribute>Y</distribute>
+  <copies>1</copies>
+  <commit>1000</commit>
+  <connection>ForgeAI@localhost</connection>
+  <fields>
+   <field>
+    <column_name>id</column_name>
+    <stream_name>id</stream_name>
+   </field>
+   <field>
+    <column_name>nome</column_name>
+    <stream_name>nome</stream_name>
+   </field>
+   <field>
+    <column_name>cognome</column_name>
+    <stream_name>cognome</stream_name>
+   </field>
+   <field>
+    <column_name>email</column_name>
+    <stream_name>email</stream_name>
+   </field>
+  </fields>
+  <ignore_errors>N</ignore_errors>
+  <only_when_have_rows>N</only_when_have_rows>
+  <schema>dbo</schema>
+  <specify_fields>Y</specify_fields>
+  <table>contatti_dedup</table>
+  <truncate>N</truncate>
+  <use_batch>Y</use_batch>
+  <GUI>
+   <xloc>720</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+</pipeline>

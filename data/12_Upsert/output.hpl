@@ -22,7 +22,7 @@
   <order>
     <hop>
       <from>INP aggiornamenti_prodotti</from>
-      <to>INS/UPD master_db</to>
+      <to>INS/UPD prodotti</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -53,7 +53,7 @@
     </GUI>
   </transform>
   <transform>
-    <name>INS/UPD master_db</name>
+    <name>INS/UPD prodotti</name>
     <type>InsertUpdate</type>
     <description/>
     <distribute>Y</distribute>
@@ -64,7 +64,7 @@
       <schema_name/>
     </partitioning>
     <commit>100</commit>
-    <connection>ForgeAI@localhost</connection>
+    <connection>master_db@localhost</connection>
     <lookup>
       <key>
         <condition>=</condition>
@@ -73,7 +73,7 @@
         <name2/>
       </key>
       <schema>dbo</schema>
-      <table>master_db</table>
+      <table>prodotti</table>
       <value>
         <name>codice_prodotto</name>
         <rename>codice_prodotto</rename>

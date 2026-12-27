@@ -1,0 +1,14 @@
+# Versioni testate su Windows 11 con Python 3.13 (ambiente pulito, 19/12/2026)
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+seaborn==0.13.2
+lxml==6.2.1
+jsonschema==4.26.0
+requests==2.34.2
+beautifulsoup4==4.15.0
+python-dotenv==1.2.4
+chromadb==1.5.9
+sentence-transformers==6.3.0
+groq==1.7.0
+jupyter==1.1.1

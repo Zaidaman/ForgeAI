@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+ <name>output</name>
+ <name_sync_with_filename>Y</name_sync_with_filename>
+ <actions>
+  <action>
+   <name>Start</name>
+   <type>SPECIAL</type>
+   <DayOfMonth>1</DayOfMonth>
+   <doNotWaitOnFirstExecution>N</doNotWaitOnFirstExecution>
+   <hour>0</hour>
+   <intervalMinutes>0</intervalMinutes>
+   <intervalSeconds>0</intervalSeconds>
+   <minutes>0</minutes>
+   <repeat>N</repeat>
+   <schedulerType>0</schedulerType>
+   <weekDay>1</weekDay>
+   <parallel>N</parallel>
+   <xloc>50</xloc>
+   <yloc>50</yloc>
+  </action>
+  <action>
+   <name>Esegui pipeline daily_load</name>
+   <type>PIPELINE</type>
+   <add_date>N</add_date>
+   <add_time>N</add_time>
+   <clear_files>N</clear_files>
+   <clear_rows>N</clear_rows>
+   <create_parent_folder>N</create_parent_folder>
+   <exec_per_row>N</exec_per_row>
+   <filename>${PROJECT_HOME}/daily_load.hpl</filename>
+   <loglevel>Basic</loglevel>
+   <parameters>
+    <pass_all_parameters>Y</pass_all_parameters>
+   </parameters>
+   <params_from_previous>N</params_from_previous>
+   <run_configuration>Local</run_configuration>
+   <set_append_logfile>N</set_append_logfile>
+   <set_logfile>N</set_logfile>
+   <wait_until_finished>Y</wait_until_finished>
+   <parallel>N</parallel>
+   <xloc>200</xloc>
+   <yloc>50</yloc>
+  </action>
+  <action>
+   <name>Email successo</name>
+   <type>MAIL</type>
+   <smtp_server>smtp.azienda.it</smtp_server>
+   <smtp_port>25</smtp_port>
+   <from>hop@azienda.it</from>
+   <to>team@azienda.it</to>
+   <subject>Load giornaliero completato</subject>
+   <message>Numero di righe elaborate: ${rows_processed}</message>
+   <use_authentication>N</use_authentication>
+   <parallel>N</parallel>
+   <xloc>400</xloc>
+   <yloc>30</yloc>
+  </action>
+  <action>
+   <name>Email errore</name>
+   <type>MAIL</type>
+   <smtp_server>smtp.azienda.it</smtp_server>
+   <smtp_port>25</smtp_port>
+   <from>hop@azienda.it</from>
+   <to>team@azienda.it</to>
+   <subject>ERRORE Load giornaliero</subject>
+   <message>Dettaglio errore: ${error_message}</message>
+   <use_authentication>N</use_authentication>
+   <parallel>N</parallel>
+   <xloc>400</xloc>
+   <yloc>120</yloc>
+  </action>
+  <action>
+   <name>Fail</name>
+   <type>FAIL</type>
+   <message>Workflow terminato con errore</message>
+   <parallel>N</parallel>
+   <xloc>600</xloc>
+   <yloc>150</yloc>
+  </action>
+  <action>
+   <name>Success</name>
+   <type>SUCCESS</type>
+   <parallel>N</parallel>
+   <xloc>600</xloc>
+   <yloc>30</yloc>
+  </action>
+ </actions>
+ <hops>
+  <hop>
+   <from>Start</from>
+   <to>Esegui pipeline daily_load</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>Y</unconditional>
+  </hop>
+  <hop>
+   <from>Esegui pipeline daily_load</from>
+   <to>Email successo</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>N</unconditional>
+  </hop>
+  <hop>
+   <from>Esegui pipeline daily_load</from>
+   <to>Email errore</to>
+   <enabled>Y</enabled>
+   <evaluation>N</evaluation>
+   <unconditional>N</unconditional>
+  </hop>
+  <hop>
+   <from>Email errore</from>
+   <to>Fail</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>N</unconditional>
+  </hop>
+  <hop>
+   <from>Email successo</from>
+   <to>Success</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>N</unconditional>
+  </hop>
+ </hops>
+</workflow>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>LeggiOrdiniAggiungiFonte</name>
+    <description>Legge la tabella ordini da SQLServer ForgeAI, aggiunge campo costante fonte e scrive in ordini_legacy</description>
+    <created_user>ForgeAI</created_user>
+    <created_date>2026-12-27</created_date>
+  </info>
+  <connection>
+    <name>SQLServer ForgeAI</name>
+    <type>MSSQL</type>
+    <access>Native</access>
+    <hostname>your_sql_server_host</hostname>
+    <database>your_database_name</database>
+    <username>your_username</username>
+    <password>your_password</password>
+    <port>1433</port>
+  </connection>
+  <transform>
+    <name>LeggiTabellaOrdini</name>
+    <type>TableInput</type>
+    <connection>SQLServer ForgeAI</connection>
+    <sql>SELECT * FROM ordini</sql>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>AggiungiCampoFonte</name>
+    <type>AddConstant</type>
+    <fields>
+      <field>
+        <name>fonte</name>
+        <type>String</type>
+        <value>legacy_system</value>
+      </field>
+    </fields>
+    <GUI>
+      <xloc>300</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>ScriviTabellaOrdiniLegacy</name>
+    <type>TableOutput</type>
+    <connection>SQLServer ForgeAI</connection>
+    <target_table>ordini_legacy</target_table>
+    <commit>1000</commit>
+    <GUI>
+      <xloc>500</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <order>
+    <hop>
+      <from>LeggiTabellaOrdini</from>
+      <to>AggiungiCampoFonte</to>
+    </hop>
+    <hop>
+      <from>AggiungiCampoFonte</from>
+      <to>ScriviTabellaOrdiniLegacy</to>
+    </hop>
+  </order>
+</pipeline>

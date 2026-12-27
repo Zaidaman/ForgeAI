@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+ <info>
+  <name>output</name>
+  <name_sync_with_filename>Y</name_sync_with_filename>
+  <pipeline_type>Normal</pipeline_type>
+  <capture_transform_performance>N</capture_transform_performance>
+  <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+  <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+ </info>
+ <order>
+  <hop>
+   <from>INP raw_anagrafica</from>
+   <to>RINOMINA campi</to>
+   <enabled>Y</enabled>
+  </hop>
+  <hop>
+   <from>RINOMINA campi</from>
+   <to>OUT anagrafica_clean</to>
+   <enabled>Y</enabled>
+  </hop>
+ </order>
+ <transform>
+  <name>INP raw_anagrafica</name>
+  <type>TableInput</type>
+  <distribute>Y</distribute>
+  <copies>1</copies>
+  <connection>ForgeAI@localhost</connection>
+  <execute_each_row>N</execute_each_row>
+  <limit>0</limit>
+  <sql>SELECT [id]
+	, [nome]
+	, [cognome]
+	, [dt_nasc]
+	, [cod_fisc]
+	, [indirizzo]
+  FROM [ForgeAI].[dbo].[raw_anagrafica]</sql>
+  <variables_active>N</variables_active>
+  <GUI>
+   <xloc>80</xloc>
+   <yloc>60</yloc>
+  </GUI>
+ </transform>
+ <transform>
+  <name>RINOMINA campi</name>
+  <type>SelectValues</type>
+  <distribute>Y</distribute>
+  <copies>1</copies>
+  <select_fields>
+   <field>
+    <name>dt_nasc</name>
+    <rename>data_nascita</rename>
+   </field>
+   <field>
+    <name>cod_fisc</name>
+    <rename>codice_fiscale</rename>
+   </field>
+  </select_fields>
+  <GUI>
+   <xloc>280</xloc>
+   <yloc>60</yloc>
+  </GUI>
+ </transform>
+ <transform>
+  <name>OUT anagrafica_clean</name>
+  <type>TableOutput</type>
+  <distribute>Y</distribute>
+  <copies>1</copies>
+  <commit>1000</commit>
+  <connection>ForgeAI@localhost</connection>
+  <fields>
+   <field>
+    <column_name>id</column_name>
+    <stream_name>id</stream_name>
+   </field>
+   <field>
+    <column_name>nome</column_name>
+    <stream_name>nome</stream_name>
+   </field>
+   <field>
+    <column_name>cognome</column_name>
+    <stream_name>cognome</stream_name>
+   </field>
+   <field>
+    <column_name>data_nascita</column_name>
+    <stream_name>data_nascita</stream_name>
+   </field>
+   <field>
+    <column_name>codice_fiscale</column_name>
+    <stream_name>codice_fiscale</stream_name>
+   </field>
+   <field>
+    <column_name>indirizzo</column_name>
+    <stream_name>indirizzo</stream_name>
+   </field>
+  </fields>
+  <ignore_errors>N</ignore_errors>
+  <only_when_have_rows>N</only_when_have_rows>
+  <partitioning_daily>N</partitioning_daily>
+  <partitioning_enabled>N</partitioning_enabled>
+  <partitioning_monthly>N</partitioning_monthly>
+  <return_keys>N</return_keys>
+  <schema>dbo</schema>
+  <specify_fields>Y</specify_fields>
+  <table>anagrafica_clean</table>
+  <tablename_in_field>N</tablename_in_field>
+  <tablename_in_table>Y</tablename_in_table>
+  <truncate>N</truncate>
+  <use_batch>Y</use_batch>
+  <GUI>
+   <xloc>480</xloc>
+   <yloc>60</yloc>
+  </GUI>
+ </transform>
+</pipeline>

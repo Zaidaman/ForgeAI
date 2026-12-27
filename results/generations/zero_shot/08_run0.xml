@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>EnrichMovimenti</name>
+    <description>Legge movimenti, join con clienti, rinomina campi e scrive risultato</description>
+    <created_user>ForgeAI</created_user>
+    <created_date>2026-12-27</created_date>
+  </info>
+  <connections>
+    <connection>
+      <name>SQLServer ForgeAI</name>
+      <type>SQL Server</type>
+      <access>Native</access>
+      <hostname>your_sql_server_host</hostname>
+      <database>ForgeAI</database>
+      <username>your_user</username>
+      <password>your_password</password>
+    </connection>
+  </connections>
+  <transformations>
+    <transform>
+      <name>LeggiMovimenti</name>
+      <type>Table Input</type>
+      <connection>SQLServer ForgeAI</connection>
+      <sql>SELECT * FROM movimenti</sql>
+      <GUI>
+        <xloc>100</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>LeggiClienti</name>
+      <type>Table Input</type>
+      <connection>SQLServer ForgeAI</connection>
+      <sql>SELECT * FROM clienti</sql>
+      <GUI>
+        <xloc>100</xloc>
+        <yloc>300</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>JoinMovimentiClienti</name>
+      <type>Join Rows (cartesian)</type>
+      <join_type>INNER</join_type>
+      <key>id_cliente</key>
+      <GUI>
+        <xloc>300</xloc>
+        <yloc>200</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>RinominaCampi</name>
+      <type>Select/Rename</type>
+      <fields>
+        <field>
+          <name>nome</name>
+          <rename>nome_cliente</rename>
+        </field>
+        <field>
+          <name>matricola</name>
+          <rename>matricola_cliente</rename>
+        </field>
+      </fields>
+      <GUI>
+        <xloc>500</xloc>
+        <yloc>200</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>ScriviMovimentiEnriched</name>
+      <type>Table Output</type>
+      <connection>SQLServer ForgeAI</connection>
+      <target_table>movimenti_enriched</target_table>
+      <GUI>
+        <xloc>700</xloc>
+        <yloc>200</yloc>
+      </GUI>
+    </transform>
+  </transformations>
+  <order>
+    <hop>
+      <from>LeggiMovimenti</from>
+      <to>JoinMovimentiClienti</to>
+    </hop>
+    <hop>
+      <from>LeggiClienti</from>
+      <to>JoinMovimentiClienti</to>
+    </hop>
+    <hop>
+      <from>JoinMovimentiClienti</from>
+      <to>RinominaCampi</to>
+    </hop>
+    <hop>
+      <from>RinominaCampi</from>
+      <to>ScriviMovimentiEnriched</to>
+    </hop>
+  </order>
+</pipeline>

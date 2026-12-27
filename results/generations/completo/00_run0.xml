@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+ <name>output</name>
+ <name_sync_with_filename>Y</name_sync_with_filename>
+ <actions>
+  <action>
+   <name>Start</name>
+   <type>SPECIAL</type>
+   <parallel>N</parallel>
+   <xloc>100</xloc>
+   <yloc>100</yloc>
+  </action>
+  <action>
+   <name>Log messaggio</name>
+   <type>WRITE_TO_LOG</type>
+   <loglevel>Basic</loglevel>
+   <logmessage>Pipeline avviata correttamente</logmessage>
+   <parallel>N</parallel>
+   <xloc>300</xloc>
+   <yloc>100</yloc>
+  </action>
+  <action>
+   <name>Success</name>
+   <type>SUCCESS</type>
+   <parallel>N</parallel>
+   <xloc>500</xloc>
+   <yloc>100</yloc>
+  </action>
+ </actions>
+ <hops>
+  <hop>
+   <from>Start</from>
+   <to>Log messaggio</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>Y</unconditional>
+  </hop>
+  <hop>
+   <from>Log messaggio</from>
+   <to>Success</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>Y</unconditional>
+  </hop>
+ </hops>
+</workflow>

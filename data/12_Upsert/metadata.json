@@ -2,6 +2,6 @@
   "id": "12",
   "difficulty": "medium",
   "type": "pipeline",
-  "tags": ["table-input", "insert-update", "upsert", "lookup-key", "postgresql"],
+  "tags": ["table-input", "insert-update", "upsert", "lookup-key", "sqlserver"],
   "description": "Upsert su tabella master da staging. Pattern SCD Type 1."
 }

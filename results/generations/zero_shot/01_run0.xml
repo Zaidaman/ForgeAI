@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>Exportazione_Clienti</name>
+    <description>Legge tutti i record dalla tabella Clienti e li scrive in un CSV</description>
+  </info>
+  <connection>SQLServer ForgeAI</connection>
+  <transformations>
+    <transform>
+      <name>Leggi_Clienti</name>
+      <type>TableInput</type>
+      <description>Legge tutti i record dalla tabella Clienti</description>
+      <sql>SELECT * FROM Clienti</sql>
+      <GUI>
+        <xloc>100</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>Scrivi_CSV</name>
+      <type>CsvOutput</type>
+      <description>Scrive i record in clienti_export.csv con separatore ;</description>
+      <filename>clienti_export.csv</filename>
+      <separator>;</separator>
+      <header>Y</header>
+      <GUI>
+        <xloc>400</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+  </transformations>
+  <order>
+    <hop>
+      <from>Leggi_Clienti</from>
+      <to>Scrivi_CSV</to>
+    </hop>
+  </order>
+</pipeline>

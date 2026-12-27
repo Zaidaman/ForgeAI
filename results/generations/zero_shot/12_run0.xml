@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>Aggiorna o Inserisci Prodotti</name>
+    <description>Legge aggiornamenti_prodotti da SQLServer ForgeAI e sincronizza con master_db</description>
+    <created_user>ForgeAI</created_user>
+    <created_date>2026-12-27</created_date>
+  </info>
+  <connection>SQLServer ForgeAI</connection>
+  <connection>master_db</connection>
+  <transformations>
+    <transform>
+      <name>Leggi Aggiornamenti Prodotti</name>
+      <type>TableInput</type>
+      <connection>SQLServer ForgeAI</connection>
+      <sql>SELECT * FROM aggiornamenti_prodotti</sql>
+      <GUI>
+        <xloc>100</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>Lookup Prodotto Esistente</name>
+      <type>DatabaseLookup</type>
+      <connection>master_db</connection>
+      <lookup>
+        <table>prodotti</table>
+        <key>codice_prodotto</key>
+        <return_fields>
+          <field>id_prodotto</field>
+        </return_fields>
+      </lookup>
+      <GUI>
+        <xloc>300</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+    <transform>
+      <name>Inserisci/Update Prodotto</name>
+      <type>InsertUpdate</type>
+      <connection>master_db</connection>
+      <target_table>prodotti</target_table>
+      <key_field>codice_prodotto</key_field>
+      <update_fields>
+        <field>nome_prodotto</field>
+        <field>prezzo</field>
+        <field>quantita</field>
+      </update_fields>
+      <insert_fields>
+        <field>codice_prodotto</field>
+        <field>nome_prodotto</field>
+        <field>prezzo</field>
+        <field>quantita</field>
+      </insert_fields>
+      <GUI>
+        <xloc>500</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </transform>
+  </transformations>
+  <order>
+    <hop>
+      <from>Leggi Aggiornamenti Prodotti</from>
+      <to>Lookup Prodotto Esistente</to>
+    </hop>
+    <hop>
+      <from>Lookup Prodotto Esistente</from>
+      <to>Inserisci/Update Prodotto</to>
+    </hop>
+  </order>
+</pipeline>

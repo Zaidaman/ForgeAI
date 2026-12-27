@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+  <info>
+    <name>Workflow stampa log avvio pipeline</name>
+    <description>Stampa nel log il messaggio "Pipeline avviata correttamente"</description>
+    <created_user>admin</created_user>
+    <created_date>2026-12-27T00:00:00</created_date>
+  </info>
+  <actions>
+    <action>
+      <name>Start</name>
+      <type>START</type>
+      <GUI>
+        <xloc>100</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </action>
+    <action>
+      <name>Log messaggio avvio</name>
+      <type>WRITE_TO_LOG</type>
+      <loglevel>Basic</loglevel>
+      <message>Pipeline avviata correttamente</message>
+      <GUI>
+        <xloc>300</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </action>
+    <action>
+      <name>End</name>
+      <type>END</type>
+      <GUI>
+        <xloc>500</xloc>
+        <yloc>100</yloc>
+      </GUI>
+    </action>
+  </actions>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>Log messaggio avvio</to>
+    </hop>
+    <hop>
+      <from>Log messaggio avvio</from>
+      <to>End</to>
+    </hop>
+  </hops>
+</workflow>

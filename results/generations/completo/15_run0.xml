@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+ <name>ElaborazioneJobQueue</name>
+ <name_sync_with_filename>Y</name_sync_with_filename>
+ <actions>
+  <action>
+   <name>Start</name>
+   <type>SPECIAL</type>
+   <parallel>N</parallel>
+   <xloc>50</xloc>
+   <yloc>50</yloc>
+  </action>
+
+  <action>
+   <name>LeggiJobQueue</name>
+   <type>TABLE_INPUT</type>
+   <connection>ForgeAI@localhost</connection>
+   <sql>SELECT id_item FROM dbo.job_queue WHERE stato = 'DA_ELABORARE'</sql>
+   <row_limit>0</row_limit>
+   <parallel>N</parallel>
+   <xloc>200</xloc>
+   <yloc>50</yloc>
+  </action>
+
+  <action>
+   <name>EseguiPipelineItem</name>
+   <type>PIPELINE</type>
+   <pipeline>${PROJECT_HOME}/process_item.hpl</pipeline>
+   <run_configuration>Default</run_configuration>
+   <wait_until_finished>Y</wait_until_finished>
+   <parameters>
+    <parameter>
+     <name>id_item</name>
+     <value>${id_item}</value>
+    </parameter>
+   </parameters>
+   <parallel>N</parallel>
+   <xloc>350</xloc>
+   <yloc>50</yloc>
+  </action>
+
+  <action>
+   <name>AggiornaStato</name>
+   <type>SQL</type>
+   <connection>ForgeAI@localhost</connection>
+   <sql>UPDATE dbo.job_queue SET stato = 'ELABORATO' WHERE id_item = ${id_item}</sql>
+   <use_variables>Y</use_variables>
+   <parallel>N</parallel>
+   <xloc>500</xloc>
+   <yloc>50</yloc>
+  </action>
+
+  <action>
+   <name>Success</name>
+   <type>SUCCESS</type>
+   <parallel>N</parallel>
+   <xloc>650</xloc>
+   <yloc>50</yloc>
+  </action>
+ </actions>
+
+ <hops>
+  <hop>
+   <from>Start</from>
+   <to>LeggiJobQueue</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>Y</unconditional>
+  </hop>
+  <hop>
+   <from>LeggiJobQueue</from>
+   <to>EseguiPipelineItem</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>Y</unconditional>
+  </hop>
+  <hop>
+   <from>EseguiPipelineItem</from>
+   <to>AggiornaStato</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>Y</unconditional>
+  </hop>
+  <hop>
+   <from>AggiornaStato</from>
+   <to>Success</to>
+   <enabled>Y</enabled>
+   <evaluation>Y</evaluation>
+   <unconditional>Y</unconditional>
+  </hop>
+ </hops>
+</workflow>

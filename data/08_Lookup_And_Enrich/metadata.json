@@ -2,6 +2,6 @@
   "id": "08",
   "difficulty": "medium",
   "type": "pipeline",
-  "tags": ["table-input", "database-lookup", "enrichment", "join", "oracle"],
+  "tags": ["table-input", "database-lookup", "enrichment", "join", "sqlserver"],
   "description": "Lookup su tabella di riferimento per arricchire il flusso principale."
 }

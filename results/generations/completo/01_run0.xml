@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+ <info>
+  <name>ExportClienti</name>
+  <pipeline_type>Normal</pipeline_type>
+  <pipeline_status>0</pipeline_status>
+ </info>
+ <order>
+  <hop>
+   <from>INP Clienti</from>
+   <to>CSV output clienti</to>
+   <enabled>Y</enabled>
+  </hop>
+ </order>
+ <transform>
+  <name>INP Clienti</name>
+  <type>TableInput</type>
+  <distribute>Y</distribute>
+  <copies>1</copies>
+  <connection>ForgeAI@localhost</connection>
+  <sql>SELECT * FROM dbo.Clienti</sql>
+  <GUI>
+   <xloc>120</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+ <transform>
+  <name>CSV output clienti</name>
+  <type>TextFileOutput</type>
+  <distribute>Y</distribute>
+  <copies>1</copies>
+  <filename>clienti_export.csv</filename>
+  <separator>;</separator>
+  <enclosure></enclosure>
+  <format>UNIX</format>
+  <append>N</append>
+  <header>Y</header>
+  <encoding>UTF-8</encoding>
+  <fields>
+   <field>
+    <name>codice</name>
+    <type>String</type>
+    <format></format>
+    <length>-1</length>
+    <precision>-1</precision>
+   </field>
+   <field>
+    <name>nome</name>
+    <type>String</type>
+    <format></format>
+    <length>-1</length>
+    <precision>-1</precision>
+   </field>
+   <field>
+    <name>cognome</name>
+    <type>String</type>
+    <format></format>
+    <length>-1</length>
+    <precision>-1</precision>
+   </field>
+   <field>
+    <name>email</name>
+    <type>String</type>
+    <format></format>
+    <length>-1</length>
+    <precision>-1</precision>
+   </field>
+   <!-- aggiungere altri campi se presenti nella tabella -->
+  </fields>
+  <GUI>
+   <xloc>360</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+</pipeline>

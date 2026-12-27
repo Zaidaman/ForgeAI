@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>DeduplicaContatti</name>
+    <description>Legge la tabella contatti da SQLServer ForgeAI, rimuove i duplicati basati su email tenendo l'id più alto, e scrive i record unici in contatti_dedup.</description>
+    <created_user>ForgeAI</created_user>
+    <created_date>2026-12-27</created_date>
+  </info>
+  <connection>SQLServer ForgeAI</connection>
+  <transform>
+    <name>LeggiContatti</name>
+    <type>TableInput</type>
+    <description>Legge tutti i campi dalla tabella contatti</description>
+    <sql>SELECT id, nome, cognome, email, telefono FROM contatti</sql>
+    <connection>SQLServer ForgeAI</connection>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>OrdinaPerEmailEId</name>
+    <type>SortRows</type>
+    <description>Ordina per email ascendente e id discendente per mantenere il record con id più alto per email</description>
+    <sort_fields>
+      <field>
+        <name>email</name>
+        <ascending>true</ascending>
+      </field>
+      <field>
+        <name>id</name>
+        <ascending>false</ascending>
+      </field>
+    </sort_fields>
+    <GUI>
+      <xloc>300</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>RimuoviDuplicatiEmail</name>
+    <type>UniqueRows</type>
+    <description>Rimuove i duplicati mantenendo il primo record per ogni email (che è quello con id più alto grazie all'ordinamento)</description>
+    <compare_fields>
+      <field>email</field>
+    </compare_fields>
+    <GUI>
+      <xloc>500</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>ScriviContattiDedup</name>
+    <type>TableOutput</type>
+    <description>Scrive i record unici nella tabella contatti_dedup</description>
+    <connection>SQLServer ForgeAI</connection>
+    <target_table>contatti_dedup</target_table>
+    <truncate_table>false</truncate_table>
+    <GUI>
+      <xloc>700</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <order>
+    <hop>
+      <from>LeggiContatti</from>
+      <to>OrdinaPerEmailEId</to>
+    </hop>
+    <hop>
+      <from>OrdinaPerEmailEId</from>
+      <to>RimuoviDuplicatiEmail</to>
+    </hop>
+    <hop>
+      <from>RimuoviDuplicatiEmail</from>
+      <to>ScriviContattiDedup</to>
+    </hop>
+  </order>
+</pipeline>

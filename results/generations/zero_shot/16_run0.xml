@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>JoinFattureContrattiAttivi</name>
+    <description>Legge fatture e contratti, filtra solo fatture con contratto ATTIVO e scrive in fatture_validate</description>
+    <created_user>ForgeAI</created_user>
+    <created_date>2026-12-27</created_date>
+  </info>
+  <connection>
+    <name>SQLServer ForgeAI</name>
+    <type>SQL Server</type>
+    <access>Native</access>
+    <hostname>your_sql_server_host</hostname>
+    <database>ForgeAI</database>
+    <username>your_user</username>
+    <password>your_password</password>
+  </connection>
+  <transform>
+    <name>LeggiFatture</name>
+    <type>TableInput</type>
+    <connection>SQLServer ForgeAI</connection>
+    <sql>SELECT * FROM fatture</sql>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>LeggiContratti</name>
+    <type>TableInput</type>
+    <connection>SQLServer ForgeAI</connection>
+    <sql>SELECT * FROM contratti</sql>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>300</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>JoinFattureContratti</name>
+    <type>MergeJoin</type>
+    <join_type>INNER</join_type>
+    <join_keys>
+      <key>
+        <left>id_cliente</left>
+        <right>id_cliente</right>
+      </key>
+    </join_keys>
+    <GUI>
+      <xloc>400</xloc>
+      <yloc>200</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>FiltraContrattoAttivo</name>
+    <type>FilterRows</type>
+    <condition>statoContratto = 'ATTIVO'</condition>
+    <GUI>
+      <xloc>700</xloc>
+      <yloc>200</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>ScriviFattureValidate</name>
+    <type>TableOutput</type>
+    <connection>SQLServer ForgeAI</connection>
+    <target_table>fatture_validate</target_table>
+    <commit>1000</commit>
+    <GUI>
+      <xloc>1000</xloc>
+      <yloc>200</yloc>
+    </GUI>
+  </transform>
+  <order>
+    <hop>
+      <from>LeggiFatture</from>
+      <to>JoinFattureContratti</to>
+    </hop>
+    <hop>
+      <from>LeggiContratti</from>
+      <to>JoinFattureContratti</to>
+    </hop>
+    <hop>
+      <from>JoinFattureContratti</from>
+      <to>FiltraContrattoAttivo</to>
+    </hop>
+    <hop>
+      <from>FiltraContrattoAttivo</from>
+      <to>ScriviFattureValidate</to>
+    </hop>
+  </order>
+</pipeline>

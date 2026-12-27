@@ -1,0 +1,8 @@
+{
+  "latency_s": 5.69,
+  "model": "openai/gpt-oss-120b",
+  "few_shot_k": 0,
+  "top_k_rag": 0,
+  "fewshot_strategy": "similarity",
+  "temperature": 0.0
+}
