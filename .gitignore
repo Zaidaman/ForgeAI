@@ -11,7 +11,9 @@ venv/
 data/chroma_db/
 
 # Output della demo (la valutazione invece sta in results/ e va versionata)
-data/generated/
+data/generated/*
+# demo_0 (XML e prompt) resta su Git come esempio
+!data/generated/demo_0.*
 
 # Connessione Apache Hop locale (contiene credenziali)
 data/Connection/

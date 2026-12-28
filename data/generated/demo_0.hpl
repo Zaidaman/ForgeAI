@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+ <info>
+  <name>ExportOrdiniENI</name>
+  <pipeline_type>Normal</pipeline_type>
+  <pipeline_status>0</pipeline_status>
+ </info>
+ <order>
+  <hop>
+   <from>INPUT Ordini</from>
+   <to>SEL Valori</to>
+   <enabled>Y</enabled>
+  </hop>
+  <hop>
+   <from>SEL Valori</from>
+   <to>OUT CSV</to>
+   <enabled>Y</enabled>
+  </hop>
+ </order>
+ <transform>
+  <name>INPUT Ordini</name>
+  <type>TableInput</type>
+  <distribute>Y</distribute>
+  <copies>1</copies>
+  <connection>DataManager@clustersql</connection>
+  <execute_each_row>N</execute_each_row>
+  <limit>0</limit>
+  <sql>SELECT IdPv, DataOrdine, Importo FROM dbo.Ordini WHERE Cliente = 'ENI'</sql>
+  <variables_active>N</variables_active>
+  <GUI>
+   <xloc>100</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+ <transform>
+  <name>SEL Valori</name>
+  <type>SelectValues</type>
+  <distribute>Y</distribute>
+  <copies>1</copies>
+  <fields>
+   <field>
+    <name>IdPv</name>
+    <length>-1</length>
+    <precision>-1</precision>
+   </field>
+   <field>
+    <name>DataOrdine</name>
+    <length>-1</length>
+    <precision>-1</precision>
+   </field>
+   <field>
+    <name>Importo</name>
+    <length>-1</length>
+    <precision>-1</precision>
+   </field>
+   <select_unspecified>N</select_unspecified>
+  </fields>
+  <GUI>
+   <xloc>260</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+ <transform>
+  <name>OUT CSV</name>
+  <type>TextFileOutput</type>
+  <distribute>Y</distribute>
+  <copies>1</copies>
+  <separator>;</separator>
+  <enclosure>"</enclosure>
+  <enclosure_forced>N</enclosure_forced>
+  <header>Y</header>
+  <footer>N</footer>
+  <format>DOS</format>
+  <compression>None</compression>
+  <fileNameInField>N</fileNameInField>
+  <create_parent_folder>Y</create_parent_folder>
+  <file>
+   <name>ordini_ENI.csv</name>
+   <servlet_output>N</servlet_output>
+   <do_not_open_new_file_init>Y</do_not_open_new_file_init>
+   <extention>csv</extention>
+   <append>N</append>
+   <split>N</split>
+   <haspartno>N</haspartno>
+   <add_date>N</add_date>
+   <add_time>N</add_time>
+   <SpecifyFormat>N</SpecifyFormat>
+   <add_to_result_filenames>Y</add_to_result_filenames>
+  </file>
+  <fields>
+   <field>
+    <name>IdPv</name>
+    <type>Integer</type>
+    <format></format>
+    <length>-1</length>
+    <precision>-1</precision>
+   </field>
+   <field>
+    <name>DataOrdine</name>
+    <type>Date</type>
+    <format>yyyy-MM-dd HH:mm:ss</format>
+    <length>-1</length>
+    <precision>-1</precision>
+   </field>
+   <field>
+    <name>Importo</name>
+    <type>Number</type>
+    <format></format>
+    <length>10</length>
+    <precision>2</precision>
+   </field>
+  </fields>
+  <GUI>
+   <xloc>420</xloc>
+   <yloc>80</yloc>
+  </GUI>
+ </transform>
+</pipeline>
