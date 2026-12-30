@@ -1,7 +1,5 @@
 # Variabili d'ambiente (chiave Groq): NON caricare su Git
 .env
-.env.*
-!.env.example
 
 # Ambiente virtuale Python (si ricrea con: pip install -r requirements.txt)
 venv/
@@ -13,7 +11,7 @@ data/chroma_db/
 # Output della demo (la valutazione invece sta in results/ e va versionata)
 data/generated/*
 # demo_0 (XML e prompt) resta su Git come esempio
-!data/generated/demo_0.*
+!data/generated/demo_0*
 
 # Connessione Apache Hop locale (contiene credenziali)
 data/Connection/

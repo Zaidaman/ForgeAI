@@ -1,0 +1,1 @@
+Leggi la tabella Ordini su SQLServer sulla connessione DataManager@clustersql, prendi solo gli ordini del Cliente 'ENI' e scrivili in un file CSV con i campi: IdPv(int), DataOrdine(datetime) e Importo(decimale 10,2) con separatore ';' e header.

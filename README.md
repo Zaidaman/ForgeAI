@@ -2,14 +2,11 @@
 ForgeAI è un tool AI per la trasformazione del linguaggio naturale in WorkFlow e Pipeline ApacheHop
 
 ## Obiettivo
-ForgeAI è un chatbot che permette di generare Workflow e Pipeline Apache Hop da linguaggio naturale.
-La macchina verrà allenata sulla documentazione di Apache Hop, progetti di esempio creati ad hoc e progetti reali utilizzati in azienda.
+ForgeAI è un proof of concept che genera Workflow e Pipeline Apache Hop a partire da una richiesta in linguaggio naturale.
 
-Il primo obiettivo sarà quello di creare Pipeline e Workflow semplici con istruzioni semplici.
-Il secondo obiettivo sarà quello di gestire Pipeline e Workflow più complessi con istruzioni e gestioni custom.
-L'obiettivo finale sarà quello di creare Workflow completi con Pipeline innestati.
+Il modello non viene addestrato: ForgeAI usa un LLM pre-addestrato (`openai/gpt-oss-120b` via Groq) e lo specializza su Apache Hop fornendogli nel prompt la documentazione ufficiale (RAG) e gli esempi più simili di un dataset creato ad hoc (few-shot).
 
-L'input principale sarà linguaggio naturale, ma potrebbe anche riceve in input un Workflow/Pipeline parziale o completo in formato XML, la macchina dovrà poi controllare la richiesta e modificare il flusso allegato secondo le richieste.
+L'obiettivo è misurare quanto documentazione ed esempi migliorano il risultato rispetto allo stesso modello usato da solo.
 
 ## Apache Hop
 
@@ -35,7 +32,7 @@ Il dataset è stato costruito ad hoc per questo progetto, è costituito da coppi
 
 La difficoltà è distribuita su tre livelli:
 
-- **Easy**: pipeline lineari con 1-2 transform, nessuna logica condizionale
+- **Easy**: flussi lineari brevi (2-4 nodi), nessuna logica condizionale
 - **Medium**: pipeline con filtri, lookup, aggregazioni, o workflow semplici
 - **Hard**: pattern avanzati (job queue, multi-sorgente, notifiche con gestione errori)
 
@@ -56,7 +53,7 @@ results/                      # generazioni, metriche e grafici della valutazion
 
 ## Installazione
 
-Testato su Windows 11 con Python 3.13. Serve una connessione internet: l'installazione
+Testato su Windows 11 con Python 3.13 (eseguito anche con 3.14). Serve una connessione internet: l'installazione
 scarica circa 2 GB (PyTorch e' una dipendenza di sentence-transformers) e il notebook usa la
 documentazione online di Apache Hop, il modello di embedding da Hugging Face e l'API Groq.
 
@@ -66,16 +63,20 @@ Da PowerShell, nella cartella del progetto:
 py -3.13 -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-copy .env.example .env        # e inserire la GROQ_API_KEY
 jupyter notebook ForgeAI.ipynb
 ```
+
+Prima di avviare il notebook, copiare nella cartella del progetto il file `.env` con la chiave
+Groq (`GROQ_API_KEY=...`). Non e' nel repository perche' contiene una chiave privata: viene
+fornito a parte.
 
 Se PowerShell blocca `Activate.ps1`, eseguire prima
 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 
 Le generazioni della valutazione sono gia' salvate in `results/generations/`: eseguendo il
 notebook dall'inizio le metriche vengono ricalcolate da quei file, e l'unica chiamata all'API
-e' quella della demo nella sezione 3.
+e' quella della demo nella sezione 3. La richiesta della demo si modifica nella variabile `PROMPT`,
+nella prima cella di codice; un esempio gia' generato e' in `data/generated/`.
 
 ## Valutazione
 
@@ -85,3 +86,11 @@ transform/action e sugli hop, recall delle entita' citate nell'istruzione.
 Il protocollo e' leave-one-out: il caso in test non viene mai usato come esempio few-shot.
 Il sistema completo (RAG + few-shot) viene confrontato con una baseline zero-shot dello stesso
 modello (sezione 4 del notebook).
+
+## Sviluppi futuri
+
+- Fornire al modello l'elenco dei nomi validi dei componenti Hop.
+- Ampliare il dataset, ad esempio con SCD2 e caricamento incrementale.
+- Verificare automaticamente l'apertura dei file generati in Apache Hop.
+- Accettare in input un Workflow/Pipeline esistente in XML e modificarlo secondo la richiesta.
+- Generare Workflow completi insieme alle Pipeline che richiamano.
